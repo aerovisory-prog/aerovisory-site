@@ -62,7 +62,7 @@ main>section.on{display:block}
 @media(max-width:760px){.full{aspect-ratio:4/3}}
 
 .hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px}
-.hero .lede{margin-top:0;max-width:38ch}
+.hero .lede{margin-top:20px;max-width:60ch}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
 @media(max-width:900px){.split{grid-template-columns:1fr;gap:28px}}
@@ -89,7 +89,7 @@ main>section.on{display:block}
 .mhero.lit .band{z-index:1;color:#fff}
 .mhero.lit .label{color:rgba(255,255,255,.8)}
 .mtitle{font-size:clamp(28px,3.3vw,44px);max-width:none}
-@media(min-width:760px){.mtitle{white-space:nowrap}}
+@media(min-width:900px){.mtitle{white-space:nowrap}}
 .mtext{font-size:clamp(17px,1.5vw,20px);font-weight:400;line-height:1.6;color:#4a4a4a;max-width:60ch;margin-top:28px}
 .mhero.lit .mtext{color:#e6e6e6}
 .statement{font-size:clamp(26px,3.4vw,44px);letter-spacing:-.02em;line-height:1.2;max-width:26ch;font-weight:500}
@@ -151,8 +151,8 @@ footer nav a{padding:0 8px;font-size:14px}
 <!-- HOME -->
 <section data-page="home">
  <div class="band hero" style="padding-bottom:clamp(40px,6vw,72px)">
-  <div class="wrap row">
-   <h1>Engineered solutions for aviation.</h1>
+  <div class="wrap">
+   <h1 class="mtitle">Engineered solutions for aviation.</h1>
    <p class="lede">Aerovisory observes how pilots, aircraft and the aviation environment really work, then designs and engineers solutions for the gaps it finds.</p>
   </div>
  </div>
