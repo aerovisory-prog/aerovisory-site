@@ -50,7 +50,11 @@ nav a[aria-current]{text-decoration:underline;text-underline-offset:8px;text-dec
  nav.open{display:flex}
 }
 
+main{transition:opacity .2s ease}
+main.fading{opacity:0}
+@media(prefers-reduced-motion:reduce){main{transition:none}}
 main>section[data-page]{display:none}
+[data-page=projects] h2,[data-page=about] h2,[data-page=contact] h2{font-size:clamp(24px,2.6vw,32px)}
 main>section.on{display:block}
 
 /* photos: put files in /images with these names */
@@ -234,7 +238,7 @@ footer nav a{padding:0 8px;font-size:14px}
     </div>
     <div>
      <p class="lede" style="margin-top:0">Instrument training takes place either in a simulator or in an aircraft. A simulator can fully recreate instrument meteorological conditions (IMC), but it lacks the real responsibilities and risks of flying an actual aircraft, such as collision avoidance, emergencies and air traffic control communication. In the aircraft, current view-limiting devices do not fully block peripheral vision, so they cannot fully simulate IMC.</p>
-     <p class="statement" style="font-size:clamp(22px,2.4vw,30px);margin-top:24px">AVLD combines the advantages of both simulator and in-aircraft training.</p>
+     <p class="statement" style="font-size:clamp(20px,2vw,24px);margin-top:24px">AVLD combines the advantages of both simulator and in-aircraft training.</p>
      <p class="lede">AVLD was conceived after earning an instrument rating, while training toward a commercial pilot certificate.</p>
     </div>
    </div>
@@ -271,7 +275,7 @@ footer nav a{padding:0 8px;font-size:14px}
   <div class="wrap split">
    <div>
     <p class="label">Contact</p>
-    <h2 style="font-size:clamp(24px,2.6vw,32px)">Get in touch</h2>
+    <h2>Get in touch</h2>
     <p class="lede">Fill in the form and we will get back to you by email, or reach us directly.</p>
     <p class="mail">Email: <a href="mailto:info@aerovisory.com">info@aerovisory.com</a></p>
     <p class="mail" style="margin-top:8px">Phone: <a href="tel:+13106277500">310-627-7500</a></p>
@@ -337,7 +341,16 @@ const show = () => {
  document.title = name==='home' ? 'Aerovisory' : name[0].toUpperCase()+name.slice(1)+' · Aerovisory';
  window.scrollTo(0,0);
 };
-addEventListener('hashchange', show); show();
+const main = document.querySelector('main');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let fadeT;
+addEventListener('hashchange', () => {
+ if (still.matches) { show(); return; }
+ clearTimeout(fadeT);
+ main.classList.add('fading');
+ fadeT = setTimeout(() => { show(); requestAnimationFrame(() => main.classList.remove('fading')); }, 200);
+});
+show();
 
 const menu = $('menu'), nav = $('nav');
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
