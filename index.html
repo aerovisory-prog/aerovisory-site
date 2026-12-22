@@ -88,7 +88,8 @@ main>section.on{display:block}
 .mhero.lit::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.6) 100%)}
 .mhero.lit .band{z-index:1;color:#fff}
 .mhero.lit .label{color:rgba(255,255,255,.8)}
-.mtitle{max-width:22ch;font-size:clamp(30px,3.6vw,46px)}
+.mtitle{font-size:clamp(28px,3.3vw,44px);max-width:none}
+@media(min-width:760px){.mtitle{white-space:nowrap}}
 .mtext{font-size:clamp(17px,1.5vw,20px);font-weight:400;line-height:1.6;color:#4a4a4a;max-width:60ch;margin-top:28px}
 .mhero.lit .mtext{color:#e6e6e6}
 .statement{font-size:clamp(26px,3.4vw,44px);letter-spacing:-.02em;line-height:1.2;max-width:26ch;font-weight:500}
