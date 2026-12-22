@@ -111,7 +111,7 @@ main>section.on{display:block}
 .fig{aspect-ratio:3/2;background:#fff;border:1px solid var(--line)}
 .fig img{object-fit:contain;padding:12px}
 figcaption{font-size:14px;color:var(--soft);margin-top:10px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:64px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:64px}
 .facts>div{border-top:1px solid var(--ink);padding-top:20px}
 .facts p,.facts ul{color:var(--soft);margin-top:12px;font-size:15px}
 .facts ul{padding-left:18px}
@@ -241,8 +241,9 @@ footer nav a{padding:0 8px;font-size:14px}
      <h2>Advance View Limiting Device (AVLD)</h2>
     </div>
     <div>
-     <p class="statement" style="font-size:clamp(22px,2.4vw,30px)">An augmented reality view limiting device that simulates instrument meteorological conditions (IMC) in a real aircraft, for instrument training, practice and evaluation.</p>
-     <p class="lede">AVLD was conceived after earning an instrument rating, while training toward a commercial pilot certificate, to close the gap between simulator training and training in an actual aircraft.</p>
+     <p class="lede" style="margin-top:0">Instrument training takes place either in a simulator or in an aircraft. A simulator can fully recreate instrument meteorological conditions (IMC), but it lacks the real responsibilities and risks of flying an actual aircraft, such as collision avoidance, emergencies and air traffic control communication. In the aircraft, current view-limiting devices do not fully block peripheral vision, so they cannot fully simulate IMC.</p>
+     <p class="statement" style="font-size:clamp(22px,2.4vw,30px);margin-top:24px">AVLD combines the advantages of both simulator and in-aircraft training.</p>
+     <p class="lede">AVLD was conceived after earning an instrument rating, while training toward a commercial pilot certificate.</p>
     </div>
    </div>
    <div class="pair">
@@ -250,7 +251,6 @@ footer nav a{padding:0 8px;font-size:14px}
     <figure><div class="photo fig"><img src="images/avld-imc.png" alt="Patent drawing of the same cockpit with the windscreen filled by simulated cloud while the instrument panel stays visible" loading="lazy" onerror="this.parentNode.classList.add('empty')"></div><figcaption>Inside it, the windscreen is replaced with simulated cloud while the instruments stay in view.</figcaption></figure>
    </div>
    <div class="facts">
-    <div><h3>The problem</h3><p>Instrument students log simulated instrument time either in an approved simulator, or in an actual aircraft in visual meteorological conditions (VMC) while wearing a view limiting device such as Foggles or an IFR hood. Those devices leave the lower corners of the student's vision open, so peripheral cues still give away attitude, altitude, heading and position. A simulator removes those cues, but not the workload of real flight: traffic and collision avoidance, communications with ATC, system malfunctions and emergencies. Training in actual IMC is limited by weather, location, risk and IFR restrictions, and maneuvers such as simulated engine failures and stalls are not practiced in actual instrument conditions.</p></div>
     <div><h3>How it works</h3><p>The student wears augmented reality goggles. The goggles detect the aircraft's window frames and replace the view outside with recorded video or high-definition computer-generated images of poor visibility, such as cloud, fog, rain, sleet or hail. The safety pilot uses a smartphone app to choose the weather and set its geographical boundaries and the altitudes of its base and top. From ADS-B, GPS and AHRS data, AVLD checks whether the aircraft is inside that volume of airspace, and shows the simulated conditions only while it is.</p></div>
     <div><h3>The system</h3><ul><li>Augmented reality goggles with a built-in AHRS</li><li>A combined ADS-B, GPS and AHRS unit</li><li>A processing unit, built into the goggles, a standalone device or a smartphone</li><li>A smartphone app for the safety pilot to set up each scenario</li></ul></div>
    </div>
