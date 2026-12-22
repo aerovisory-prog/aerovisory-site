@@ -82,16 +82,15 @@ main>section.on{display:block}
 
 .mhero{position:relative;background:#fff;overflow:hidden}
 .mhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mhero .band{position:relative;display:flex;align-items:flex-end}
-.mhero.lit .band{min-height:min(78vh,720px);padding-block:clamp(72px,12vw,160px)}
+.mhero .band{position:relative;display:flex;align-items:center}
+.mhero.lit .band{min-height:min(72vh,640px);padding-block:clamp(72px,12vw,160px)}
 .mhero .wrap{width:100%}
-.mhero.lit::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.6) 100%)}
-.mhero.lit .band{z-index:1;color:#fff}
-.mhero.lit .label{color:rgba(255,255,255,.8)}
+.mhero.lit::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.88) 50%,rgba(255,255,255,.45) 100%)}
+@media(max-width:820px){.mhero.lit::after{background:rgba(255,255,255,.86)}}
+.mhero.lit .band{z-index:1}
 .mtitle{font-size:clamp(28px,3.3vw,44px);max-width:none}
 @media(min-width:900px){.mtitle{white-space:nowrap}}
 .mtext{font-size:clamp(17px,1.5vw,20px);font-weight:400;line-height:1.6;color:#4a4a4a;max-width:60ch;margin-top:28px}
-.mhero.lit .mtext{color:#e6e6e6}
 .statement{font-size:clamp(26px,3.4vw,44px);letter-spacing:-.02em;line-height:1.2;max-width:26ch;font-weight:500}
 
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
