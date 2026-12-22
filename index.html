@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aerovisory</title>
-<meta name="claude:search" content="Aerovisory is a minimal website for an aviation design and engineering company, on a white background with five tabs: Home, Mission, Projects, About and Contact. Projects features the Advance View Limiting Device, an augmented reality pilot training concept, with patent drawings. It uses large quiet type, full-width photographs, thin rules and a simple enquiry form. It resembles an editorial consultancy or studio site.">
+<meta name="claude:search" content="Aerovisory is a minimal website for an aviation design and engineering company, on a white background with five tabs: Home, Mission, Projects, About and Contact. Projects features Electronic Flight Instruction, a flight training management system, and the Advance View Limiting Device, an augmented reality pilot training concept, with patent drawings. It uses large quiet type, full-width photographs, thin rules and a simple enquiry form. It resembles an editorial consultancy or studio site.">
 <meta name="description" content="Aerovisory is an aviation design and engineering company that observes the aviation environment and develops solutions for its gaps.">
 <meta property="og:title" content="Aerovisory | Aviation design and engineering">
 <meta property="og:description" content="Aviation design and engineering solutions, starting with the Advance View Limiting Device.">
@@ -101,6 +101,12 @@ main>section.on{display:block}
 .mtext{font-size:clamp(17px,1.5vw,20px);font-weight:400;line-height:1.6;color:#4a4a4a;max-width:60ch;margin-top:28px}
 .statement{font-size:clamp(26px,3.4vw,44px);letter-spacing:-.02em;line-height:1.2;max-width:26ch;font-weight:500}
 
+.roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.roles div{padding:22px 16px 22px 0;font-size:18px;letter-spacing:-.01em}
+.roles div+div{padding-left:16px;border-left:1px solid var(--line)}
+.roles span{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.roles-note{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:900px){.roles{grid-template-columns:1fr 1fr;border-bottom:0}.roles div,.roles div+div{padding:16px 0;border-left:0;border-bottom:1px solid var(--line)}.roles div:last-child{grid-column:1/-1}}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
 .fig{aspect-ratio:3/2;background:#fff;border:1px solid var(--line)}
 .fig img{object-fit:contain;padding:12px}
@@ -205,6 +211,28 @@ footer nav a{padding:0 8px;font-size:14px}
    <h2>Selected work</h2>
   </div>
  </div>
+ <article id="efi" class="band" style="padding-top:0">
+  <div class="wrap">
+   <div class="split" style="border-top:1px solid var(--ink);padding-top:28px">
+    <div>
+     <p class="label" style="margin-bottom:8px">Patent pending · Launching early 2027</p>
+     <h2>Electronic Flight Instruction (EFI)</h2>
+    </div>
+    <div>
+     <p class="statement" style="font-size:clamp(22px,2.4vw,30px)">A comprehensive flight training management system.</p>
+     <p class="lede">We carefully observed the needs of everyone involved in flight training: trainees, CFIs, examiners, flight training institutions and regulatory authorities. EFI is a comprehensive flight training management system that meets all of those needs in a single platform.</p>
+    </div>
+   </div>
+   <div class="roles">
+    <div><span>For</span>Trainees</div>
+    <div><span>For</span>CFIs</div>
+    <div><span>For</span>Examiners</div>
+    <div><span>For</span>Flight training institutions</div>
+    <div><span>For</span>Regulatory authorities</div>
+   </div>
+   <p class="roles-note">One platform for every participant in flight training.</p>
+  </div>
+ </article>
  <article id="avld" class="band" style="padding-top:0">
   <div class="wrap">
    <div class="split" style="border-top:1px solid var(--ink);padding-top:28px">
