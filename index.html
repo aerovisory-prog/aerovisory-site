@@ -12,6 +12,8 @@
 <meta property="og:url" content="https://aerovisory.com/">
 <meta property="og:image" content="https://aerovisory.com/images/hero.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Cpath d='M8 40 L56 20 L46 36 Z' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="images/hero.jpg">
+<link rel="preload" as="image" href="images/mission.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -50,9 +52,9 @@ nav a[aria-current]{text-decoration:underline;text-underline-offset:8px;text-dec
  nav.open{display:flex}
 }
 
-main{transition:opacity .2s ease}
-main.fading{opacity:0}
-@media(prefers-reduced-motion:reduce){main{transition:none}}
+main,body>footer{transition:opacity .5s cubic-bezier(.4,0,.2,1),transform .5s cubic-bezier(.4,0,.2,1)}
+body.fading main,body.fading>footer{opacity:0;transform:translateY(8px)}
+@media(prefers-reduced-motion:reduce){main,body>footer{transition:none}}
 main>section[data-page]{display:none}
 .soon{color:#1f66d1;font-weight:600}
 [data-page=projects] h2,[data-page=about] h2,[data-page=contact] h2{font-size:clamp(24px,2.6vw,32px)}
@@ -334,7 +336,7 @@ const show = () => {
  pages.forEach(p=>p.classList.toggle('on', p.dataset.page===name));
  links.forEach(a=>a.getAttribute('href')==='#'+name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
  document.title = name==='home' ? 'Aerovisory' : name[0].toUpperCase()+name.slice(1)+' · Aerovisory';
- window.scrollTo(0,0);
+ window.scrollTo({top:0,behavior:'instant'});
 };
 const main = document.querySelector('main');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -342,8 +344,8 @@ let fadeT;
 addEventListener('hashchange', () => {
  if (still.matches) { show(); return; }
  clearTimeout(fadeT);
- main.classList.add('fading');
- fadeT = setTimeout(() => { show(); requestAnimationFrame(() => main.classList.remove('fading')); }, 200);
+ document.body.classList.add('fading');
+ fadeT = setTimeout(() => { show(); requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('fading'))); }, 480);
 });
 show();
 
