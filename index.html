@@ -240,7 +240,16 @@ footer nav a{padding:0 8px;font-size:14px}
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label>First name<input id="f-first" name="First name" autocomplete="given-name" required></label>
     <label>Last name<input id="f-last" name="Last name" autocomplete="family-name" required></label>
-    <label class="wide">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+    <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+    <label>Topic
+     <select id="f-topic" name="Topic">
+      <option>Projects</option>
+      <option>Partnership or collaboration</option>
+      <option>Investment</option>
+      <option>Media</option>
+      <option>Something else</option>
+     </select>
+    </label>
     <label class="wide">Message<textarea id="f-msg" name="Message" required></textarea></label>
     <button type="submit">Send message</button>
     <p id="status" role="status"></p>
