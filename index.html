@@ -54,6 +54,7 @@ main{transition:opacity .2s ease}
 main.fading{opacity:0}
 @media(prefers-reduced-motion:reduce){main{transition:none}}
 main>section[data-page]{display:none}
+.soon{color:#1f66d1;font-weight:600}
 [data-page=projects] h2,[data-page=about] h2,[data-page=contact] h2{font-size:clamp(24px,2.6vw,32px)}
 main>section.on{display:block}
 
@@ -179,7 +180,7 @@ footer nav a{padding:0 8px;font-size:14px}
    <p class="label">Projects</p>
    <div>
     <ul class="svc">
-     <li><div><p class="hp-tag">Patent pending · Launching early 2027</p><h3>Electronic Flight Instruction (EFI)</h3></div><p>A comprehensive flight training management system that meets the needs of everyone involved in flight training in a single platform.</p></li>
+     <li><div><p class="hp-tag">Patent pending · <span class="soon">Launching soon in 2027</span></p><h3>Electronic Flight Instruction (EFI)</h3></div><p>A comprehensive flight training management system that meets the needs of everyone involved in flight training in a single platform.</p></li>
      <li><div><p class="hp-tag">Published patent application</p><h3>Advance View Limiting Device (AVLD)</h3></div><p>Simulated instrument conditions in a real aircraft, through augmented reality, combining the advantages of simulator and in-aircraft training.</p></li>
     </ul>
     <a class="more" href="#projects">See the projects</a>
@@ -210,17 +211,11 @@ footer nav a{padding:0 8px;font-size:14px}
 
 <!-- PROJECTS -->
 <section data-page="projects">
- <div class="band">
-  <div class="wrap">
-   <p class="label">Projects</p>
-   <h2>Selected work</h2>
-  </div>
- </div>
- <article id="efi" class="band" style="padding-top:0">
+ <article id="efi" class="band">
   <div class="wrap">
    <div class="split" style="border-top:1px solid var(--ink);padding-top:28px">
     <div>
-     <p class="label" style="margin-bottom:8px">Patent pending · Launching early 2027</p>
+     <p class="label" style="margin-bottom:8px">Patent pending · <span class="soon">Launching soon in 2027</span></p>
      <h2>Electronic Flight Instruction (EFI)</h2>
     </div>
     <div>
