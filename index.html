@@ -78,6 +78,9 @@ main>section.on{display:block}
 .svc li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 48px;padding:26px 0;border-bottom:1px solid var(--line)}
 .svc p{color:var(--soft)}
 .svc h3{font-size:22px}
+.plink{text-decoration:none}
+.plink:hover{text-decoration:underline;text-underline-offset:4px}
+.plink span{color:#1f66d1}
 .hp-tag{font-size:13px;margin-bottom:6px}
 .svc small{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
 @media(max-width:760px){.svc li{grid-template-columns:1fr}}
@@ -182,10 +185,9 @@ footer nav a{padding:0 8px;font-size:14px}
    <p class="label">Projects</p>
    <div>
     <ul class="svc">
-     <li><div><p class="hp-tag">Patent pending · <span class="soon">Launching soon in 2027</span></p><h3>Electronic Flight Instruction (EFI)</h3></div><p>A comprehensive flight training management system that meets the needs of everyone involved in flight training in a single platform.</p></li>
-     <li><div><p class="hp-tag">Published patent application</p><h3>Advance View Limiting Device (AVLD)</h3></div><p>Simulated instrument conditions in a real aircraft, through augmented reality, combining the advantages of simulator and in-aircraft training.</p></li>
+     <li><div><p class="hp-tag">Patent pending · <span class="soon">Launching soon in 2027</span></p><h3><a class="plink" href="#projects" data-target="efi">Electronic Flight Instruction (EFI) <span aria-hidden="true">→</span></a></h3></div><p>A comprehensive flight training management system that meets the needs of everyone involved in flight training in a single platform.</p></li>
+     <li><div><p class="hp-tag">Published patent application</p><h3><a class="plink" href="#projects" data-target="avld">Advance View Limiting Device (AVLD) <span aria-hidden="true">→</span></a></h3></div><p>Simulated instrument conditions in a real aircraft, through augmented reality, combining the advantages of simulator and in-aircraft training.</p></li>
     </ul>
-    <a class="more" href="#projects">See the projects</a>
    </div>
   </div>
  </div>
@@ -331,13 +333,16 @@ $('yr').textContent = new Date().getFullYear();
 /* tabs */
 const pages = [...document.querySelectorAll('[data-page]')];
 const links = [...document.querySelectorAll('header nav a')];
+let goTo = null;
+document.addEventListener('click', e => { const a = e.target.closest('a[data-target]'); if (a) { goTo = a.dataset.target; if (location.hash === '#projects') { e.preventDefault(); show(); } } });
 const show = () => {
  const id = (location.hash.slice(1) || 'home');
  const name = pages.some(p=>p.dataset.page===id) ? id : 'home';
  pages.forEach(p=>p.classList.toggle('on', p.dataset.page===name));
  links.forEach(a=>a.getAttribute('href')==='#'+name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
  document.title = name==='home' ? 'Aerovisory' : name[0].toUpperCase()+name.slice(1)+' · Aerovisory';
- window.scrollTo({top:0,behavior:'instant'});
+ const t = goTo && document.getElementById(goTo); goTo = null;
+ if (t && name==='projects') t.scrollIntoView({block:'start',behavior:'instant'}); else window.scrollTo({top:0,behavior:'instant'});
 };
 const main = document.querySelector('main');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -346,7 +351,7 @@ addEventListener('hashchange', () => {
  if (still.matches) { show(); return; }
  clearTimeout(fadeT);
  document.body.classList.add('fading');
- fadeT = setTimeout(() => { show(); requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('fading'))); }, 480);
+ fadeT = setTimeout(() => { show(); setTimeout(() => document.body.classList.remove('fading'), 40); }, 480);
 });
 show();
 
