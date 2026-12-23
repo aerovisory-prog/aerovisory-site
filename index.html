@@ -86,13 +86,11 @@ main>section.on{display:block}
 .plink span{color:#1f66d1}
 .hp-tag{font-size:13px;margin-bottom:6px}
 .event{padding-bottom:0}
-.ev{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 48px;align-items:end;border-top:1px solid var(--ink);padding-top:26px}
-.ev .hp-tag{font-size:16px;margin-bottom:8px}
-.ev h2{font-size:clamp(20px,2vw,24px);font-weight:600;line-height:1.25;margin:0 0 12px}
-.ev .when{color:var(--soft);margin:0}
-.ev .where{border-left:3px solid #1f66d1;padding:4px 0 4px 20px}
-.ev .where b{display:block;font-size:clamp(20px,2vw,24px);font-weight:600;color:#1f66d1;line-height:1.25}
-.ev .where span{display:block;margin-top:6px;color:var(--soft);font-size:15px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start;border-top:1px solid var(--ink);padding-top:26px}
+.ev .blk{border-left:3px solid #1f66d1;padding:2px 0 2px 20px}
+.ev .tag{font-size:16px;font-weight:600;color:#1f66d1;margin:0 0 8px}
+.ev h3{font-size:clamp(20px,2vw,24px);font-weight:600;line-height:1.25;margin:0 0 10px;color:var(--ink)}
+.ev .txt{font-size:16px;color:var(--soft);margin:0}
 @media(max-width:760px){.ev{grid-template-columns:1fr}}
 .svc small{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
 @media(max-width:760px){.svc li{grid-template-columns:1fr}}
@@ -204,12 +202,16 @@ footer nav a{padding:0 8px;font-size:14px}
   <div class="wrap split">
    <p class="label">Event</p>
    <div class="ev">
-    <div>
-     <p class="hp-tag"><span class="soon">Come see us</span></p>
-     <h2>EAA AirVenture Oshkosh 2027</h2>
-     <p class="when">July 26 – August 1, 2027 · Wittman Regional Airport, Oshkosh, Wisconsin</p>
+    <div class="blk">
+     <p class="tag">Come see us</p>
+     <h3>EAA AirVenture Oshkosh 2027</h3>
+     <p class="txt">July 26 – August 1, 2027 · Wittman Regional Airport, Oshkosh, Wisconsin</p>
     </div>
-    <div class="where"><b>Exhibit Hangar B<br>Booth 2138</b><span>Stop by to meet the team and let us introduce you to our EFI software.</span></div>
+    <div class="blk">
+     <p class="tag">Where to find us</p>
+     <h3>Exhibit Hangar B · Booth 2138</h3>
+     <p class="txt">Stop by to meet the team and let us introduce you to our EFI software.</p>
+    </div>
    </div>
   </div>
  </div>
