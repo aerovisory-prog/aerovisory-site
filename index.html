@@ -317,7 +317,8 @@ footer nav a{padding:0 8px;font-size:14px}
     <label>Last name<input id="f-last" name="Last name" autocomplete="family-name" required></label>
     <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
     <label>Topic
-     <select id="f-topic" name="Topic">
+     <select id="f-topic" name="Topic" required>
+      <option value="" selected disabled hidden></option>
       <option>Partnership</option>
       <option>Collaboration</option>
       <option>Investment</option>
