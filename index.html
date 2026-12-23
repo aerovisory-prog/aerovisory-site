@@ -94,7 +94,7 @@ main>section.on{display:block}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 
 .hhero{position:relative;background:#fff;overflow:hidden}
-.hhero .hstill img,.hhero .hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hhero .hstill img,.hhero .hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:50% 0;transform:scale(1.25)}
 .hhero .hvid{opacity:0;transition:opacity 1.2s ease}
 .hhero .hvid.play{opacity:1}
 .hhero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,8,16,.7) 0%,rgba(4,8,16,.5) 45%,rgba(4,8,16,.12) 80%)}
