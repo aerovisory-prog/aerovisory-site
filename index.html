@@ -91,11 +91,6 @@ main>section.on{display:block}
 .ev .tag{font-size:16px;font-weight:600;color:#1f66d1;margin:0 0 8px}
 .ev h3{font-size:clamp(20px,2vw,24px);font-weight:600;line-height:1.25;margin:0 0 10px;color:var(--ink)}
 .ev .txt{font-size:16px;color:var(--soft);margin:0}
-.invest{margin-top:32px;border-left:3px solid #1f66d1;padding:2px 0 2px 20px}
-.invest .tag{font-size:16px;font-weight:600;color:#1f66d1;margin:0 0 8px}
-.invest h3{font-size:clamp(20px,2vw,24px);font-weight:600;line-height:1.25;margin:0 0 10px}
-.invest p{color:var(--soft);margin:0}
-.invest .more{margin-top:16px;gap:6px}
 @media(max-width:760px){.ev{grid-template-columns:1fr}}
 .svc small{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
 @media(max-width:760px){.svc li{grid-template-columns:1fr}}
@@ -225,7 +220,7 @@ footer nav a{padding:0 8px;font-size:14px}
    <p class="label">Projects</p>
    <div>
     <ul class="svc">
-     <li><div><p class="hp-tag">Patent pending · Testing phase · <span class="soon">Launching soon in 2027</span></p><h3><a class="plink" href="#projects" data-target="efi">Electronic Flight Instruction (EFI) <span aria-hidden="true">→</span></a></h3></div><p>A comprehensive flight training management system that meets the needs of everyone involved in flight training in a single platform.</p></li>
+     <li><div><p class="hp-tag">Patent pending · Testing phase · <span class="soon">Launching by March 2027</span></p><h3><a class="plink" href="#projects" data-target="efi">Electronic Flight Instruction (EFI) <span aria-hidden="true">→</span></a></h3></div><p>A comprehensive flight training management system that meets the needs of everyone involved in flight training in a single platform.</p></li>
 
     </ul>
    </div>
@@ -269,18 +264,12 @@ footer nav a{padding:0 8px;font-size:14px}
   <div class="wrap">
    <div class="split" style="border-top:1px solid var(--ink);padding-top:28px">
     <div>
-     <p class="label" style="margin-bottom:8px">Patent pending · Testing phase · <span class="soon">Launching soon in 2027</span></p>
+     <p class="label" style="margin-bottom:8px">Patent pending · Testing phase · <span class="soon">Launching by March 2027</span></p>
      <h2>Electronic Flight Instruction (EFI)</h2>
     </div>
     <div>
      <p class="lede" style="margin-top:0">We carefully observed the needs of everyone involved in flight training: trainees, CFIs, examiners, flight training institutions and regulatory authorities. EFI is a comprehensive flight training management system that meets all of those needs in a single platform.</p>
-     <p class="lede">EFI is currently in its testing phase, ahead of its launch in 2027.</p>
-     <div class="invest">
-      <p class="tag">Investment</p>
-      <h3>We are currently inviting investment in EFI</h3>
-      <p>If you are interested in investing in EFI, we would be glad to hear from you.</p>
-      <a class="more" href="#contact" data-topic="Investment">Get in touch about investing <span aria-hidden="true">→</span></a>
-     </div>
+     <p class="lede">EFI is currently in its testing phase, being tested by professional pilots and flight instructors. Launch is expected by March 2027.</p>
     </div>
    </div>
   </div>
@@ -402,7 +391,7 @@ $('yr').textContent = new Date().getFullYear();
 const pages = [...document.querySelectorAll('[data-page]')];
 const links = [...document.querySelectorAll('header nav a')];
 let goTo = null;
-document.addEventListener('click', e => { const tp = e.target.closest('a[data-topic]'); if (tp) { const sel = document.getElementById('f-topic'); if (sel) sel.value = tp.dataset.topic; } const a = e.target.closest('a[data-target]'); if (a) { goTo = a.dataset.target; if (location.hash === '#projects') { e.preventDefault(); show(); } } });
+document.addEventListener('click', e => { const a = e.target.closest('a[data-target]'); if (a) { goTo = a.dataset.target; if (location.hash === '#projects') { e.preventDefault(); show(); } } });
 const show = () => {
  const id = (location.hash.slice(1) || 'home');
  const name = pages.some(p=>p.dataset.page===id) ? id : 'home';
