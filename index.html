@@ -83,6 +83,14 @@ main>section.on{display:block}
 .plink:hover{text-decoration:underline;text-underline-offset:4px}
 .plink span{color:#1f66d1}
 .hp-tag{font-size:13px;margin-bottom:6px}
+.event{padding-bottom:0}
+.ev{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 48px;align-items:end;border-top:1px solid var(--ink);padding-top:26px}
+.ev h2{font-size:clamp(24px,2.6vw,32px);line-height:1.2;margin:0 0 12px}
+.ev .when{color:var(--soft);margin:0}
+.ev .where{border-left:3px solid #1f66d1;padding:4px 0 4px 20px}
+.ev .where b{display:block;font-size:clamp(20px,2vw,24px);font-weight:600;color:#1f66d1;line-height:1.25}
+.ev .where span{display:block;margin-top:6px;color:var(--soft);font-size:15px}
+@media(max-width:760px){.ev{grid-template-columns:1fr}}
 .svc small{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
 @media(max-width:760px){.svc li{grid-template-columns:1fr}}
 
@@ -186,6 +194,19 @@ footer nav a{padding:0 8px;font-size:14px}
    <div class="wrap">
     <h1 class="mtitle">Engineered solutions for aviation</h1>
     <p class="lede">We observe where flight training and flight operations drift from their intended meaning, then design and engineer solutions to close those gaps.</p>
+   </div>
+  </div>
+ </div>
+ <div class="band event">
+  <div class="wrap split">
+   <p class="label">Event</p>
+   <div class="ev">
+    <div>
+     <p class="hp-tag"><span class="soon">Come see us</span></p>
+     <h2>EAA AirVenture Oshkosh 2027</h2>
+     <p class="when">July 26 – August 1, 2027 · Wittman Regional Airport, Oshkosh, Wisconsin</p>
+    </div>
+    <div class="where"><b>Exhibit Hangar B<br>Booth 2138</b><span>Stop by to meet the team and see what we are building for flight training.</span></div>
    </div>
   </div>
  </div>
