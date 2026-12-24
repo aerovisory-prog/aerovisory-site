@@ -103,11 +103,14 @@ main>section.on{display:block}
 .svc small{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
 @media(max-width:760px){.svc li{grid-template-columns:1fr}}
 
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin-top:40px}
+.philo{margin-top:32px;max-width:760px;border-left:3px solid #1f66d1;padding:2px 0 2px 20px}
+.philo h3{font-size:clamp(18px,1.6vw,20px);font-weight:600;margin:0 0 8px}
+.philo p{color:var(--soft);font-size:17px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;margin-top:48px}
 .steps div{border-top:1px solid var(--ink);padding-top:20px}
 .steps span{display:block;color:var(--soft);font-size:14px;margin-bottom:24px}
 .steps p{color:var(--soft);margin-top:8px;font-size:15px}
-@media(max-width:1000px){.steps{grid-template-columns:1fr;gap:24px}.steps span{margin-bottom:8px}}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}.steps span{margin-bottom:8px}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 
 .hhero{position:relative;background:#fff;overflow:hidden}
@@ -263,6 +266,10 @@ footer nav a{padding:0 8px;font-size:14px}
   <div class="wrap">
    <p class="label">Approach</p>
    <h2>From observation to a working solution</h2>
+   <div class="philo">
+    <h3>Design philosophy</h3>
+    <p>We begin by asking what an activity is ultimately meant to achieve, and whether a lasting solution can serve that purpose and adapt to future needs.</p>
+   </div>
    <div class="steps" id="steps"></div>
   </div>
  </div>
@@ -378,11 +385,12 @@ footer nav a{padding:0 8px;font-size:14px}
 const $ = id => document.getElementById(id);
 
 const steps = [
- ['Observe','Study the aviation environment first-hand: the cockpit, training, operations, ergonomics and the psychological aspects of training.'],
- ['Identify','Pin down the gap between how things work today and how they should.'],
- ['Design','Develop meaningful tools, concepts, system architecture and features.'],
- ['Create','Turn the design into hardware and software that can be built, tested and flown.'],
- ['Test','Test in a real training environment and incorporate feedback from trainees, CFIs and examiners.']
+ ['Observe','Study the aviation environment first-hand: the cockpit, training and operations.'],
+ ['Identify',"Examine how well today's tools and resources serve their purpose, and whether they work together as one system."],
+ ['Concept design',"Look at the big picture, from today's needs to tomorrow's, and envision one integrated solution."],
+ ['Component design','Develop the system architecture, tools and features that together serve the intended purpose.'],
+ ['Create','Carry reliability and robustness from design through production.'],
+ ['Evaluate','Keep improving through feedback from professionals using it in the real world.']
 ];
 $('steps').innerHTML = steps.map(([t,p],n)=>`<div><span>Step ${n+1}</span><h3>${t}</h3><p>${p}</p></div>`).join('');
 
