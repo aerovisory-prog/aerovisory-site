@@ -109,6 +109,11 @@ main>section.on{display:block}
 @keyframes pfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.ppanel:not([hidden]){animation:none}}
 a.patent{color:#1f66d1;text-decoration:none;white-space:nowrap}
+.pstatus{margin-top:14px;font-size:14px;color:var(--soft)}
+.pstatus .st{font-weight:600;white-space:nowrap}
+.pstatus .st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 6px 1px 2px;vertical-align:middle;background:currentColor}
+.pstatus .active{color:#1f66d1}
+.pstatus .paused{color:#8a8a8a}
 .avfig{margin:clamp(32px,5vw,56px) 0 0}
 .avfig img{display:block;width:100%;height:auto}
 a.patent:hover{opacity:.75}
@@ -357,6 +362,7 @@ footer nav a{padding:0 8px;font-size:14px}
     <div>
      <p class="label" style="margin-bottom:8px">Patent pending · Testing phase<br><span class="soon">Launching soon in 2027</span></p>
      <h2>Electronic Flight Instruction (EFI)</h2>
+     <p class="pstatus">Project status: <span class="st active">Active</span></p>
     </div>
     <div>
      <p class="lede" style="margin-top:0">We carefully observed the needs of all participating entities in the flight training ecosystem and designed a comprehensive solution for them. EFI is an integrated flight training management system that meets the needs of all entities involved.</p>
@@ -371,6 +377,7 @@ footer nav a{padding:0 8px;font-size:14px}
     <div>
      <p class="label" style="margin-bottom:8px">Concept · Published patent application · <a class="patent" href="docs/US20240071249A1.pdf" target="_blank" rel="noopener">US 2024/0071249 A1</a></p>
      <h2>Advance View Limiting Device (AVLD)</h2>
+     <p class="pstatus">Project status: <span class="st paused">Paused</span></p>
     </div>
     <div>
      <p class="lede" style="margin-top:0">Instrument training takes place either in a simulator or in an aircraft. A simulator can fully recreate instrument meteorological conditions (IMC), but it lacks the real responsibilities and risks of flying an actual aircraft, such as collision avoidance, emergencies and air traffic control communication. In the aircraft, current view-limiting devices do not fully block peripheral vision, so they cannot fully simulate IMC. AVLD combines the advantages of both simulator and in-aircraft training. AVLD simulates instrument meteorological conditions for the pilot under training inside the aircraft, while the safety pilot remains in perfect visual meteorological conditions (VMC), exercising the duties of a safety pilot.</p>
