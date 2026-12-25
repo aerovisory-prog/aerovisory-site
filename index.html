@@ -63,7 +63,7 @@ body.fading main,body.fading>footer{opacity:0;transform:translateY(8px)}
 @media(prefers-reduced-motion:reduce){main,body>footer{transition:none}}
 main>section[data-page]{display:none}
 .soon{color:#1f66d1;font-weight:600;white-space:nowrap}
-[data-page=projects] h2,[data-page=about] h2,[data-page=contact] h2{font-size:clamp(24px,2.6vw,32px)}
+[data-page=projects] h2,[data-page=event] h2,[data-page=about] h2,[data-page=contact] h2{font-size:clamp(24px,2.6vw,32px)}
 main>section.on{display:block}
 
 /* photos: put files in /images with these names */
@@ -210,6 +210,7 @@ footer nav a{padding:0 8px;font-size:14px}
    <a href="#home">Home</a>
    <a href="#mission">Mission</a>
    <a href="#projects">Projects</a>
+   <a href="#event">Event</a>
    <a href="#about">About</a>
    <a href="#contact">Contact</a>
   </nav>
@@ -319,6 +320,29 @@ footer nav a{padding:0 8px;font-size:14px}
 </section>
 
 <!-- PROJECTS -->
+<section data-page="event">
+ <div class="band">
+  <div class="wrap split">
+   <div>
+    <p class="label">Event</p>
+    <h2>Meet us at AirVenture</h2>
+   </div>
+   <div class="ev">
+    <div class="blk">
+     <p class="tag">Come see us</p>
+     <h3>EAA AirVenture<br>Oshkosh 2027</h3>
+     <p class="txt">July 26 – August 1, 2027 · Wittman Regional Airport, Oshkosh, Wisconsin</p>
+    </div>
+    <div class="blk">
+     <p class="tag">Where to find us</p>
+     <h3>Exhibit Hangar B<br>Booth 2138</h3>
+     <p class="txt">Stop by to meet the team and let us introduce you to our <a class="patent" href="#projects" data-target="efi">EFI software</a>.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section data-page="projects">
  <div class="band ptabs-band">
   <div class="wrap">
@@ -415,7 +439,7 @@ footer nav a{padding:0 8px;font-size:14px}
 <footer class="band" style="padding-block:32px">
  <div class="wrap">
   <span>© <span id="yr">2026</span> Aerovisory</span>
-  <nav><a href="#home">Home</a><a href="#mission">Mission</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#home">Home</a><a href="#mission">Mission</a><a href="#projects">Projects</a><a href="#event">Event</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
  </div>
 </footer>
 
