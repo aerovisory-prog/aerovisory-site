@@ -79,9 +79,9 @@ main>section.on{display:block}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
 @media(max-width:900px){.split{grid-template-columns:1fr;gap:28px}
- [data-page=home] .wrap.split{border-top:1px solid var(--ink);padding-top:26px;gap:12px}
- [data-page=home] .wrap.split>.label{margin-bottom:0}
- [data-page=home] .wrap.split .ev,[data-page=home] .wrap.split .svc{border-top:0;padding-top:0}
+ [data-page=home] .wrap.split,[data-page=event] .wrap.split{border-top:1px solid var(--ink);padding-top:26px;gap:12px}
+ [data-page=home] .wrap.split>.label,[data-page=event] .wrap.split>.label{margin-bottom:0}
+ [data-page=home] .wrap.split .ev,[data-page=event] .wrap.split .ev,[data-page=home] .wrap.split .svc{border-top:0;padding-top:0}
  [data-page=home] .wrap.split .svc li:first-child{padding-top:8px}
  [data-page=home] .wrap.split .svc li:last-child{border-bottom:0}}
 
