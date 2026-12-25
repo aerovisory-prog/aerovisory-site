@@ -99,6 +99,17 @@ main>section.on{display:block}
 .ev .tag{font-size:16px;font-weight:600;color:#1f66d1;margin:0 0 8px}
 .ev h3{font-size:clamp(20px,2vw,24px);font-weight:600;line-height:1.25;margin:0 0 10px;color:var(--ink)}
 .ev .txt{font-size:16px;color:var(--soft);margin:0}
+.ptabs-band{padding-bottom:0}
+.ptabs{display:flex;gap:32px;border-bottom:1px solid var(--line)}
+.ptabs button{font:500 17px Inter,sans-serif;color:var(--soft);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 0 14px;min-height:44px;cursor:pointer}
+.ptabs button[aria-selected=true]{color:var(--ink);border-bottom-color:#1f66d1}
+.ptabs button:hover{color:var(--ink)}
+.ppanel{padding-top:clamp(32px,5vw,56px)}
+.ppanel:not([hidden]){animation:pfade .45s ease}
+@keyframes pfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ppanel:not([hidden]){animation:none}}
+a.patent{color:#1f66d1;text-decoration:none}
+a.patent:hover{opacity:.75}
 @media(max-width:760px){.ev{grid-template-columns:1fr}}
 .svc small{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
 @media(max-width:760px){.svc li{grid-template-columns:1fr}}
@@ -186,7 +197,7 @@ footer nav a{padding:0 8px;font-size:14px}
   <nav id="nav">
    <a href="#home">Home</a>
    <a href="#mission">Mission</a>
-   <a href="#projects">Current project</a>
+   <a href="#projects">Projects</a>
    <a href="#about">About</a>
    <a href="#contact">Contact</a>
   </nav>
@@ -277,7 +288,15 @@ footer nav a{padding:0 8px;font-size:14px}
 
 <!-- PROJECTS -->
 <section data-page="projects">
- <article id="efi" class="band">
+ <div class="band ptabs-band">
+  <div class="wrap">
+   <div class="ptabs" role="tablist" aria-label="Projects">
+    <button role="tab" id="tab-efi" aria-controls="efi" aria-selected="true">Current project</button>
+    <button role="tab" id="tab-avld" aria-controls="avld" aria-selected="false" tabindex="-1">Concept design</button>
+   </div>
+  </div>
+ </div>
+ <article id="efi" class="band ppanel" role="tabpanel" aria-labelledby="tab-efi">
   <div class="wrap">
    <div class="split" style="border-top:1px solid var(--ink);padding-top:28px">
     <div>
@@ -291,12 +310,11 @@ footer nav a{padding:0 8px;font-size:14px}
    </div>
   </div>
  </article>
- <article id="avld" class="band" style="padding-top:0">
+ <article id="avld" class="band ppanel" role="tabpanel" aria-labelledby="tab-avld" hidden>
   <div class="wrap">
-   <p class="label">Concept</p>
    <div class="split" style="border-top:1px solid var(--ink);padding-top:28px">
     <div>
-     <p class="label" style="margin-bottom:8px">Concept · Published patent application · US 2024/0071249 A1</p>
+     <p class="label" style="margin-bottom:8px">Concept · Published patent application · <a class="patent" href="docs/US20240071249A1.pdf" target="_blank" rel="noopener">US 2024/0071249 A1</a></p>
      <h2>Advance View Limiting Device (AVLD)</h2>
     </div>
     <div>
@@ -365,7 +383,7 @@ footer nav a{padding:0 8px;font-size:14px}
 <footer class="band" style="padding-block:32px">
  <div class="wrap">
   <span>© <span id="yr">2026</span> Aerovisory</span>
-  <nav><a href="#home">Home</a><a href="#mission">Mission</a><a href="#projects">Current project</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#home">Home</a><a href="#mission">Mission</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
  </div>
 </footer>
 
@@ -400,6 +418,9 @@ $('yr').textContent = new Date().getFullYear();
 const pages = [...document.querySelectorAll('[data-page]')];
 const links = [...document.querySelectorAll('header nav a')];
 let goTo = null;
+const tabs = [...document.querySelectorAll('.ptabs [role=tab]')];
+const setTab = id => tabs.forEach(t => { const on = t.getAttribute('aria-controls') === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+tabs.forEach((t,i) => { t.addEventListener('click', () => setTab(t.getAttribute('aria-controls'))); t.addEventListener('keydown', e => { if (e.key==='ArrowRight'||e.key==='ArrowLeft') { const n = tabs[(i + (e.key==='ArrowRight'?1:tabs.length-1)) % tabs.length]; n.focus(); n.click(); } }); });
 document.addEventListener('click', e => { const a = e.target.closest('a[data-target]'); if (a) { goTo = a.dataset.target; if (location.hash === '#projects') { e.preventDefault(); show(); } } });
 const show = () => {
  const id = (location.hash.slice(1) || 'home');
@@ -408,7 +429,8 @@ const show = () => {
  links.forEach(a=>a.getAttribute('href')==='#'+name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
  document.title = name==='home' ? 'Aerovisory' : name[0].toUpperCase()+name.slice(1)+' · Aerovisory';
  const t = goTo && document.getElementById(goTo); goTo = null;
- if (t && name==='projects') t.scrollIntoView({block:'start',behavior:'instant'}); else window.scrollTo({top:0,behavior:'instant'});
+ if (name==='projects') setTab(t ? t.id : 'efi');
+ window.scrollTo({top:0,behavior:'instant'});
 };
 const main = document.querySelector('main');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
